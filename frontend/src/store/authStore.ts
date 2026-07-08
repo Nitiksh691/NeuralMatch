@@ -7,6 +7,9 @@ export interface User {
   email: string;
   avatarUrl?: string;
   bio?: string;
+  favoriteBook?: string;
+  hobby?: string;
+  interests?: string;
   followers: string[];
   following: string[];
 }
