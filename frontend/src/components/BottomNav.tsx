@@ -38,10 +38,9 @@ export default function BottomNav() {
       }}
       animate={hidden ? "hidden" : "visible"}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className="fixed bottom-0 left-0 right-0 z-50 md:hidden pt-2 pb-safe"
-      style={{background: 'linear-gradient(to top, rgba(0,0,0,0.1), transparent)'}}
+      className="fixed bottom-0 left-0 right-0 z-50 md:hidden bg-white border-t border-gray-200 pb-safe"
     >
-      <div className="px-3 py-2 flex items-center justify-between" style={{background: 'linear-gradient(180deg, #dfdfdf 0%, #c0c0c0 100%)', borderTop: '3px solid #999999', borderBottom: '1px solid white'}}>
+      <div className="px-0 py-2 flex items-center justify-around">
         {links.map((link) => {
           const isActive = pathname === link.href;
           const Icon = link.icon;
@@ -49,15 +48,12 @@ export default function BottomNav() {
             <Link
               key={link.href}
               href={link.href}
-              className="flex flex-col items-center gap-1 px-2 py-1 rounded transition-all duration-100"
+              className="flex items-center justify-center p-3 transition-colors duration-150"
               style={{
-                background: isActive ? '#0066cc' : 'transparent',
-                color: isActive ? 'white' : '#000000',
-                border: isActive ? '2px solid #004488' : '1px solid transparent',
+                color: isActive ? '#000000' : '#65676b',
               }}
             >
-              <Icon strokeWidth={isActive ? 2.5 : 2} size={20} />
-              <span className="text-[10px] font-medium">{link.label}</span>
+              <Icon strokeWidth={isActive ? 2.5 : 2} size={24} />
             </Link>
           );
         })}

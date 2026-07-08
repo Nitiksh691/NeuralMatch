@@ -21,17 +21,16 @@ export default function Sidebar() {
   if (!user) return null; // Only show when logged in
 
   return (
-    <div className="hidden md:flex flex-col w-64 h-screen fixed top-0 left-0 p-0 z-50" style={{background: 'linear-gradient(180deg, #e8e8e8 0%, #d0d0d0 100%)', borderRight: '3px solid #999999'}}>
+    <div className="hidden md:flex flex-col w-64 h-screen fixed top-0 left-0 border-r border-gray-200 z-50 bg-white">
       {/* Header */}
-      <div className="p-4 border-b-2 border-gray-400" style={{borderBottom: '3px solid #999999'}}>
-        <h1 className="text-2xl font-bold tracking-tight" style={{color: '#000080', fontFamily: 'Georgia, serif', textShadow: '2px 2px 0px rgba(0, 255, 0, 0.2)'}}>
-          ✈️ DD <span style={{color: '#ff1493'}}>Social</span>
+      <div className="p-6 border-b border-gray-200">
+        <h1 className="text-3xl font-light tracking-tighter" style={{fontStyle: 'italic', letterSpacing: '-2px'}}>
+          DD
         </h1>
-        <p style={{color: '#666666', fontSize: '12px', marginTop: '4px'}}>Est. 2006</p>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-3 space-y-2 overflow-y-auto">
+      <nav className="flex-1 p-3 space-y-3 overflow-y-auto">
         {links.map((link) => {
           const isActive = pathname === link.href;
           const Icon = link.icon;
@@ -39,34 +38,34 @@ export default function Sidebar() {
             <Link
               key={link.href}
               href={link.href}
-              className="flex items-center gap-3 px-3 py-2 rounded transition-all duration-100"
+              className="flex items-center gap-4 px-4 py-3 rounded-lg transition-colors duration-150"
               style={{
-                background: isActive ? '#0066cc' : 'transparent',
-                color: isActive ? 'white' : '#000000',
-                border: isActive ? '2px solid #004488' : '1px solid transparent',
-                fontWeight: isActive ? 'bold' : 'normal',
+                background: isActive ? '#f0f0f0' : 'transparent',
+                color: isActive ? '#000000' : '#65676b',
+                fontWeight: isActive ? '600' : '500',
               }}
             >
-              <Icon strokeWidth={isActive ? 2.5 : 2} size={20} />
-              <span>{link.label}</span>
+              <Icon strokeWidth={isActive ? 2.5 : 2} size={24} />
+              <span style={{fontSize: '15px'}}>{link.label}</span>
             </Link>
           );
         })}
       </nav>
 
       {/* Footer */}
-      <div className="p-3 border-t-2" style={{borderTop: '3px solid #999999', background: 'linear-gradient(180deg, #d0d0d0 0%, #b8b8b8 100%)'}}>
+      <div className="p-3 border-t border-gray-200">
         <button
           onClick={logout}
-          className="flex items-center gap-3 px-3 py-2 w-full rounded font-bold transition-all duration-100"
+          className="flex items-center gap-4 px-4 py-3 w-full rounded-lg font-medium transition-colors duration-150"
           style={{
-            background: 'linear-gradient(180deg, #ff6666 0%, #ff0000 100%)',
-            color: 'white',
-            border: '2px solid #990000',
+            background: 'transparent',
+            color: '#e1306c',
+            border: 'none',
             cursor: 'pointer',
+            fontSize: '15px',
           }}
         >
-          <LogOut size={18} />
+          <LogOut size={24} />
           <span>Log out</span>
         </button>
       </div>

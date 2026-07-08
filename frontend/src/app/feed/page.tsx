@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import api from "@/lib/axios";
-import { Heart, Share2 } from "lucide-react";
+import { Heart, Share2, MessageCircle, Bookmark } from "lucide-react";
 import Link from "next/link";
 
 export default function FeedPage() {
@@ -46,120 +46,117 @@ export default function FeedPage() {
     } catch (err) {}
   };
 
-  if (loading) return <div className="flex justify-center mt-20 text-gray-600">Loading feed...</div>;
+  if (loading) return <div className="flex justify-center mt-20 text-gray-500">Loading...</div>;
 
   return (
-    <div className="w-full h-full min-h-screen" style={{backgroundColor: '#f5f5f5'}}>
-      {/* Header Bar */}
-      <div className="w-full px-4 py-4 border-b-4" style={{backgroundColor: '#e8e8e8', borderBottom: '4px solid #0066cc'}}>
-        <div className="max-w-4xl mx-auto">
-          <h2 className="text-2xl font-bold" style={{color: '#000080', fontFamily: 'Georgia, serif'}}>📰 News Feed</h2>
-        </div>
-      </div>
-
+    <div className="w-full min-h-screen" style={{backgroundColor: '#fafafa'}}>
       {/* Stories Section */}
-      <div className="w-full px-4 py-4 border-b-2" style={{borderBottom: '2px dashed #cccccc'}}>
-        <div className="max-w-4xl mx-auto">
-          <h3 className="text-lg font-bold mb-3" style={{color: '#0066cc', borderLeft: '4px solid #ff1493', paddingLeft: '8px'}}>📸 Stories</h3>
-          
-          <div className="flex gap-4 overflow-x-auto pb-3" style={{scrollBehavior: 'auto'}}>
-            {/* Create Story Button */}
-            <Link href="/upload" className="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer">
-              <div className="w-20 h-20 flex items-center justify-center transition-all duration-100" style={{border: '4px solid #0066cc', backgroundColor: '#ffffff'}}>
-                <span className="text-3xl" style={{color: '#0066cc'}}>+</span>
+      {stories.length > 0 && (
+        <div className="max-w-2xl mx-auto px-4 py-4 border-b border-gray-200">
+          <div className="flex gap-4 overflow-x-auto pb-2">
+            <Link href="/upload" className="flex flex-col items-center gap-2">
+              <div className="w-16 h-16 rounded-full bg-white border border-gray-200 flex items-center justify-center flex-shrink-0">
+                <span className="text-2xl">+</span>
               </div>
-              <span className="text-sm font-bold">Add Story</span>
+              <span className="text-xs font-medium text-center truncate w-16">Your story</span>
             </Link>
 
-            {/* Active Stories */}
             {stories.map((story: any) => (
-              <Link key={story._id} href={`/profile/${story.author._id}`} className="flex-shrink-0 flex flex-col items-center gap-2 cursor-pointer">
-                <div className="w-20 h-20 p-1 flex items-center justify-center transition-all duration-100" style={{border: '4px solid #ff1493', backgroundColor: '#ffffff'}}>
+              <Link key={story._id} href={`/profile/${story.author._id}`} className="flex flex-col items-center gap-2">
+                <div className="w-16 h-16 rounded-full p-1 border-2 border-pink-500 flex-shrink-0">
                   <img
                     src={story.mediaUrl}
-                    alt="Story"
-                    className="w-full h-full object-cover"
+                    alt="story"
+                    className="w-full h-full rounded-full object-cover"
                   />
                 </div>
-                <span className="text-xs font-bold text-center truncate w-20">{story.author.username}</span>
+                <span className="text-xs font-medium text-center truncate w-16">{story.author.username}</span>
               </Link>
             ))}
-            {stories.length === 0 && (
-              <div className="flex items-center text-gray-600 text-sm font-medium h-20">
-                No stories yet
-              </div>
-            )}
           </div>
         </div>
-      </div>
+      )}
 
-      {/* Main Feed Container */}
-      <div className="max-w-4xl mx-auto px-4 py-6">
-        <h2 className="text-xl font-bold mb-4" style={{color: '#000080', borderBottom: '3px solid #00ff00', paddingBottom: '8px'}}>Your Feed</h2>
-        
-        <div className="space-y-6">
-          {posts.map((post: any) => (
-            <div key={post._id} className="p-4 transition-all duration-100" style={{backgroundColor: '#ffffff', border: '2px solid #999999', borderRight: '2px solid #ffffff', borderBottom: '2px solid #ffffff'}}>
-              {/* Post Header */}
-              <div className="flex items-center gap-3 mb-3 pb-3" style={{borderBottom: '2px solid #cccccc'}}>
-                <Link href={`/profile/${post.author._id}`}>
-                  <div className="w-12 h-12 flex items-center justify-center cursor-pointer" style={{backgroundColor: '#e8e8e8', border: '2px solid #999999'}}>
-                    {post.author.avatarUrl ? (
-                      <img src={post.author.avatarUrl} alt="avatar" className="w-full h-full object-cover" />
-                    ) : (
-                      <span className="font-bold text-lg">{post.author.username[0].toUpperCase()}</span>
-                    )}
-                  </div>
-                </Link>
-                <div>
-                  <Link href={`/profile/${post.author._id}`}>
-                    <h3 className="font-bold text-base hover:underline" style={{color: '#0066cc'}}>{post.author.username}</h3>
+      {/* Main Feed */}
+      <div className="max-w-2xl mx-auto px-4 py-8">
+        {posts.length === 0 ? (
+          <div className="flex flex-col items-center justify-center py-20">
+            <div className="text-5xl mb-4">📭</div>
+            <h3 className="text-xl font-semibold mb-2">No posts yet</h3>
+            <p className="text-gray-500">Start following to see posts</p>
+          </div>
+        ) : (
+          <div className="space-y-8">
+            {posts.map((post: any) => (
+              <div key={post._id} className="bg-white border border-gray-200 rounded-lg overflow-hidden">
+                {/* Post Header */}
+                <div className="px-4 py-3 flex items-center justify-between border-b border-gray-100">
+                  <Link href={`/profile/${post.author._id}`} className="flex items-center gap-3">
+                    <div className="w-10 h-10 rounded-full bg-gray-200 overflow-hidden">
+                      {post.author.avatarUrl ? (
+                        <img src={post.author.avatarUrl} alt="avatar" className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center font-bold text-gray-600">
+                          {post.author.username[0].toUpperCase()}
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="font-semibold text-sm">{post.author.username}</h3>
+                      <p className="text-xs text-gray-500">{new Date(post.createdAt).toLocaleDateString()}</p>
+                    </div>
                   </Link>
-                  <p className="text-xs" style={{color: '#666666'}}>{new Date(post.createdAt).toLocaleDateString()}</p>
+                  <button className="text-gray-500 hover:text-gray-700">•••</button>
                 </div>
-              </div>
 
-              {/* Post Image */}
-              {post.type === "photo" && post.mediaUrl && (
-                <div className="mb-4 border-2 border-gray-400" style={{maxHeight: '400px', display: 'flex', justifyContent: 'center', alignItems: 'center'}}>
-                  <img src={post.mediaUrl} alt="Post" className="w-full h-full object-cover" style={{maxHeight: '400px'}} />
+                {/* Post Image */}
+                {post.type === "photo" && post.mediaUrl && (
+                  <div className="w-full bg-black flex items-center justify-center" style={{aspectRatio: '1'}}>
+                    <img src={post.mediaUrl} alt="post" className="w-full h-full object-cover" />
+                  </div>
+                )}
+
+                {/* Post Actions */}
+                <div className="px-4 py-3 border-b border-gray-100">
+                  <div className="flex items-center justify-between gap-4 mb-3">
+                    <div className="flex items-center gap-4">
+                      <button
+                        onClick={() => handleLike(post._id)}
+                        className="transition-colors duration-150 hover:text-gray-600"
+                        style={{color: post.likes?.includes(post.author._id) ? '#e1306c' : '#65676b'}}
+                      >
+                        <Heart size={24} fill={post.likes?.length ? '#e1306c' : 'none'} />
+                      </button>
+                      <button className="text-gray-500 hover:text-gray-700 transition-colors duration-150">
+                        <MessageCircle size={24} />
+                      </button>
+                      <button
+                        onClick={() => handleShare(post._id)}
+                        className="text-gray-500 hover:text-gray-700 transition-colors duration-150"
+                      >
+                        <Share2 size={24} />
+                      </button>
+                    </div>
+                    <button className="text-gray-500 hover:text-gray-700 transition-colors duration-150">
+                      <Bookmark size={24} />
+                    </button>
+                  </div>
+                  <p className="font-semibold text-sm">{post.likes?.length || 0} likes</p>
                 </div>
-              )}
-              
-              {/* Post Content */}
-              {post.content && (
-                <p className="text-sm leading-relaxed mb-4" style={{color: '#333333'}}>{post.content}</p>
-              )}
 
-              {/* Post Actions */}
-              <div className="flex items-center gap-6 pt-3" style={{borderTop: '1px solid #cccccc'}}>
-                <button
-                  onClick={() => handleLike(post._id)}
-                  className="flex items-center gap-2 font-bold transition-all duration-100 hover:scale-105"
-                  style={{color: post.likes?.length ? '#ff1493' : '#333333'}}
-                >
-                  <Heart size={18} fill={post.likes?.length ? '#ff1493' : 'none'} />
-                  <span>{post.likes?.length || 0}</span>
-                </button>
-                <button
-                  onClick={() => handleShare(post._id)}
-                  className="flex items-center gap-2 font-bold transition-all duration-100 hover:scale-105"
-                  style={{color: '#0066cc'}}
-                >
-                  <Share2 size={18} />
-                  <span>{post.shares || 0}</span>
-                </button>
+                {/* Post Caption */}
+                {post.content && (
+                  <div className="px-4 py-3">
+                    <p className="text-sm">
+                      <span className="font-semibold">{post.author.username}</span>{" "}
+                      <span className="text-gray-800">{post.content}</span>
+                    </p>
+                  </div>
+                )}
               </div>
-            </div>
-          ))}
-          {posts.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-20 p-4" style={{backgroundColor: '#ffffff', border: '3px dashed #cccccc'}}>
-              <span className="text-4xl mb-4">📭</span>
-              <h3 className="text-lg font-bold mb-2">No Posts Yet</h3>
-              <p style={{color: '#666666'}}>Be the first to share something!</p>
-            </div>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
