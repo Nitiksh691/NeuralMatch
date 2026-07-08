@@ -24,7 +24,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=G-HDGFWMETXC"
@@ -39,9 +39,9 @@ export default function RootLayout({
           `}
         </Script>
       </head>
-      <body className={`${inter.variable} font-sans antialiased bg-black text-white`}>
+      <body className={`${inter.variable} font-sans antialiased bg-gray-100 text-black`} style={{backgroundColor: '#f5f5f5', color: '#000000'}}>
         <Providers>
-          <div className="flex bg-black min-h-screen">
+          <div className="flex bg-gray-100 min-h-screen" style={{backgroundColor: '#f5f5f5'}}>
             <Sidebar />
             <main className="flex-1 md:ml-64 pb-24 md:pb-0 w-full">
               {children}
